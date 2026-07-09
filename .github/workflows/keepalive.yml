@@ -18,3 +18,4 @@ jobs:
         run: |
           gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/canary.yml/disable"
           gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/canary.yml/enable"
+          gh workflow run canary.yml --ref "$GITHUB_REF_NAME"
